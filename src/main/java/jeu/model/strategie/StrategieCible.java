@@ -1,5 +1,0 @@
-package model.strategie;
-
-public interface StrategieCible {
-    // définir comportement enemis 
-}
