@@ -16,15 +16,15 @@ public class Stats {
 
     public Stats(int pvMax, int atk, int def, int will, int intel, int spd, int agi, int manaMax) {
         this.pvMax = pvMax;
-        this.pvActuel = pvMax;
+        this.pvActuel = plafond(pvMax);
         this.manaMax = manaMax;
-        this.manaActuel = manaMax;
-        this.atk = atk;
-        this.def = def;
-        this.will = will;
-        this.intel = intel;
-        this.spd = spd;
-        this.agi = agi;
+        this.manaActuel = plafond(manaMax);
+        this.atk = plafond(atk);
+        this.def = plafond(def);
+        this.will = plafond(will);
+        this.intel = plafond(intel);
+        this.spd = plafond(spd);
+        this.agi = plafond(agi);
     }
 
     //#region Getters
@@ -69,24 +69,26 @@ public class Stats {
     }
     //#endregion
     
-    public int recevoirDegats(int degats, TypeDegats type) {
-        int degatsSubis = 0;
-        if (type == TypeDegats.MAGIQUE) {
-            degatsSubis = degats - will;
-        } else if (type == TypeDegats.PHYSIQUE) {
-            degatsSubis = degats - def;
-        } else if (type == TypeDegats.BRUTE) {
-            degatsSubis = degats - 0; // Pas de réduction pour les dégâts bruts
-        }
+    // aucune stats ne peut descendre en dessous de 0
+    static int plafond(int valeur){
+        return Math.max(valeur, 0);
+    }
 
-        if (degatsSubis < 0) {
-            degatsSubis = 0;
-        }
-        pvActuel -= degatsSubis;
-        if (pvActuel < 0) {
-            pvActuel = 0;
-        }
-        return degatsSubis;
+    private int reduireDegats(int degats, int res) {
+        return degats * 100 / (100 + res);
+    }
+    public int recevoirDegats(int degats, TypeDegats type) {
+        int pvAvant = pvActuel;
+        int degatsBrut = plafond(degats);
+
+        int degatsSubis = switch(type) {
+            case MAGIQUE -> reduireDegats(degatsBrut, will);
+            case PHYSIQUE -> reduireDegats(degatsBrut, def);
+            case BRUTE -> degatsBrut; // Pas de réduction pour les dégâts bruts
+        };
+
+        pvActuel = Math.max(pvAvant - degatsSubis, 0);
+        return pvAvant - pvActuel; // Retourne les dégâts réellement subis
     }
 
     public void soigner(int soins) {
