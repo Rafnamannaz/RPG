@@ -1,23 +1,26 @@
 package com.jeu.model.combattant;
 
 import com.jeu.model.statut.TypeDegats;
+import com.jeu.model.statut.TypeStatut;
 
 public class Stats {
-    private int pvActuel; // Points de vie actuels
-    private int pvMax; // Points de vie maximum
+    
+    private final int pvMax; // Points de vie maximum
+    private final int manaMax; // Points de mana maximum
+    private final int atk; // Attaque, pour les dégâts physiques
+    private final int def; // Défense, pour réduire les dégâts physiques
+    private final int will; // Volonté, pour réduire les dégâts magiques
+    private final int intel; // Intelligence, pour les sorts
+    private final int spd; // Vitesse, pour définir l'ordre des tours
+    private final int agi; // Agilité, pour esquiver
+
     private int manaActuel; // Points de mana actuels
-    private int manaMax; // Points de mana maximum
-    private int atk; // Attaque, pour les dégâts physiques
-    private int def; // Défense, pour réduire les dégâts physiques
-    private int will; // Volonté, pour réduire les dégâts magiques
-    private int intel; // Intelligence, pour les sorts
-    private int spd; // Vitesse, pour définir l'ordre des tours
-    private int agi; // Agilité, pour esquiver
+    private int pvActuel; // Points de vie actuels
 
     public Stats(int pvMax, int atk, int def, int will, int intel, int spd, int agi, int manaMax) {
-        this.pvMax = pvMax;
+        this.pvMax = plafond(pvMax);
         this.pvActuel = plafond(pvMax);
-        this.manaMax = manaMax;
+        this.manaMax = plafond(manaMax);
         this.manaActuel = plafond(manaMax);
         this.atk = plafond(atk);
         this.def = plafond(def);
@@ -27,7 +30,7 @@ public class Stats {
         this.agi = plafond(agi);
     }
 
-    //#region Getters
+    //#region Getters and Setters
     public int getPvActuel() {
         return pvActuel;
     }
@@ -55,7 +58,6 @@ public class Stats {
     public int getWill() {
         return will;
     }
-
     public int getIntel() {
         return intel;
     }
@@ -64,9 +66,11 @@ public class Stats {
         return spd;
     }
 
+
     public int getAgi() {
         return agi;
     }
+
     //#endregion
     
     // aucune stats ne peut descendre en dessous de 0
@@ -92,27 +96,33 @@ public class Stats {
     }
 
     public void soigner(int soins) {
-        pvActuel += soins;
-        if (pvActuel > pvMax) {
-            pvActuel = pvMax;
-        }
+        pvActuel = Math.min(pvActuel + plafond(soins), pvMax);
     }
 
     public boolean depenserMana(int cout) {
-        if (manaActuel - cout < 0) {
+        if (cout < 0 || manaActuel < cout) {
             return false;
         }
         manaActuel -= cout;
         return true;
     }
+
     public void regenererMana() {
-        manaActuel += intel;
-        if (manaActuel > manaMax) {
-            manaActuel = manaMax;
-        }
+        manaActuel = Math.min(manaActuel + intel, manaMax); // Régénération de 1 point de mana par tour
     }
     public boolean estVivant() {
         return pvActuel > 0;
     }
+
+    public int lire(TypeStatut type) {
+    return switch (type) {
+        case ATK  -> atk;
+        case DEF  -> def;
+        case SPD  -> spd;
+        case WILL -> will;
+        case INT  -> intel;
+        case AGI  -> agi;
+    };
+}
 
 }

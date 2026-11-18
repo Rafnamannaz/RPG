@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 import com.jeu.model.statut.TypeDegats;
+import com.jeu.model.statut.TypeStatut;
 
 class StatsTest {
 
@@ -80,4 +81,17 @@ class StatsTest {
         int subis = s.recevoirDegats(10, TypeDegats.PHYSIQUE);
         assertEquals(10, subis);
     }
+
+    @Test
+    void lireRenvoieLaValeurDeBaseDeChaqueStat() {
+        Stats s = new Stats(20, 12, 3, 4, 5, 6, 7, 10);
+        assertEquals(12, s.lire(TypeStatut.ATK));
+        assertEquals(3, s.lire(TypeStatut.DEF));
+        assertEquals(6, s.lire(TypeStatut.VIT));
+        assertEquals(4, s.lire(TypeStatut.WILL));
+        assertEquals(5, s.lire(TypeStatut.INT));
+        assertEquals(7, s.lire(TypeStatut.AGI));
+    }
+
+    
 }
