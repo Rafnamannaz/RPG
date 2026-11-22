@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import com.jeu.model.combat.Combat;
 import com.jeu.model.combattant.Combattant;
 import com.jeu.model.combattant.Stats;
-import com.jeu.model.competence.Competence;
+import com.jeu.model.competence.Compete;
 
 public class StatutTest {
     

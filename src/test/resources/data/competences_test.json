@@ -1,0 +1,22 @@
+{
+  "competences": [
+    {
+      "id": "soin_leger",
+      "nom": "Soin léger",
+      "cout": 10,
+      "cible": "ALLIE",
+      "effets": [
+        { "type": "SOIN", "params": { "valeur": 5, "pourcentageInt": 50 } }
+      ]
+    },
+    {
+      "id": "berserk",
+      "nom": "Berserk",
+      "cout": 15,
+      "cible": "SOI",
+      "effets": [
+        { "type": "STATUT", "params": { "type": "ATK", "valeur": 5, "duree": 2 } }
+      ]
+    }
+  ]
+}
